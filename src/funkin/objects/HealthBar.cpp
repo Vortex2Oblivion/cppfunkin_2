@@ -1,22 +1,22 @@
-#include "HealthBar.hpp"
+#include "funkin/objects/HealthBar.hpp"
 
 #include <iostream>
 
 namespace funkin::objects {
 	HealthBar::HealthBar(const float x, const float y, Color colorLeft, Color colorRight, const std::string &iconLeft,
 						 const std::string &iconRight) : Group(x, y) {
-		bar = std::make_shared<ui::Bar>(0, 0, 592, 12, colorLeft, colorRight, BLACK);
+		bar = std::make_shared<peach::ui::Bar>(0, 0, 592, 12, colorLeft, colorRight, BLACK);
 		bar->borderSize = 4.0f;
-		bar->fillDirection = ui::FillDirection::RIGHT_TO_LEFT;
+		bar->fillDirection = peach::ui::FillDirection::RIGHT_TO_LEFT;
 		add(bar);
 
 		this->iconLeft = std::make_shared<HealthIcon>(0, 0, iconLeft);
-		this->iconLeft->centerOn(bar, math::Axes::Y);
+		this->iconLeft->centerOn(bar, peach::math::Axes::Y);
 		this->iconLeft->origin = Vector2{.x = this->iconLeft->hitbox.width, .y = 0.0f};
 		add(this->iconLeft);
 
 		this->iconRight = std::make_shared<HealthIcon>(0, 0, iconRight);
-		this->iconRight->centerOn(bar, math::Axes::Y);
+		this->iconRight->centerOn(bar, peach::math::Axes::Y);
 		this->iconRight->flipX = true;
 		this->iconRight->origin = Vector2Zero();
 		this->iconRight->offset.x = 150;
@@ -57,4 +57,4 @@ namespace funkin::objects {
 			iconRight->animation.play("default");
 		}
 	}
-} // namespace funkin::objects
+} // namespace peach::objects

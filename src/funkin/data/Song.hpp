@@ -47,4 +47,4 @@ namespace funkin::data {
 		static Music getPlayerVoices(const std::string &songName, const std::string &player, const std::string &variant = "");
 		static Music getOpponentVoices(const std::string &songName, const std::string &player, const std::string &variant = "");
 	};
-} // namespace funkin::data
+} // namespace peach::data

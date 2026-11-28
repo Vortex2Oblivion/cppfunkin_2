@@ -2,9 +2,9 @@
 
 #include <array>
 
+#include "../objects/Alphabet.hpp"
 #include "FunkinScene.hpp"
-#include "funkin/Sprite.hpp"
-#include "funkin/objects/Alphabet.hpp"
+#include "Sprite.hpp"
 
 namespace funkin::scenes {
 	class TitleScene : public FunkinScene {
@@ -36,4 +36,4 @@ namespace funkin::scenes {
 
 		void create() override;
 	};
-} // namespace funkin::scenes
+} // namespace peach::scenes

@@ -1,9 +1,8 @@
 #include <iostream>
 
-#include "funkin/Game.hpp"
+#include "Game.hpp"
 #include "funkin/scenes/PlayScene.hpp"
 #include "funkin/scenes/TitleScene.hpp"
-#include "funkin/utilities/Save.hpp"
 
 #ifdef _WIN32
 #include "external/fix_win32_compatibility.h" // should be included before dwmapi.h
@@ -46,13 +45,13 @@ int main() {
 	SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()) * 2);
 	SetExitKey(KEY_NULL);
 
-	funkin::Game::start(std::make_unique<funkin::scenes::TitleScene>());
+	peach::Game::start(std::make_unique<funkin::scenes::TitleScene>());
 
 	while (!WindowShouldClose()) {
-		funkin::Game::update(GetFrameTime());
+		peach::Game::update(GetFrameTime());
 	}
 
-	funkin::Game::shutdown();
+	peach::Game::shutdown();
 
 	CloseAudioDevice();
 	CloseWindow();

@@ -3,17 +3,15 @@
 #include <array>
 
 
-#include "funkin/Scene.hpp"
+#include "../objects/AlphabetList.hpp"
+#include "Scene.hpp"
 #include "funkin/game/Conductor.hpp"
 #include "funkin/objects/Alphabet.hpp"
-#include "funkin/ui/AlphabetList.hpp"
-#include "funkin/utilities/CoolUtil.hpp"
-#include "raylib.h"
 
 using Conductor = funkin::game::Conductor;
 
 namespace funkin::scenes {
-	class PauseSubScene : public Scene {
+	class PauseSubScene : public peach::Scene {
 	public:
 		explicit PauseSubScene(const std::string &_songName, const std::string &_difficulty);
 		~PauseSubScene() override;
@@ -31,6 +29,6 @@ namespace funkin::scenes {
 		static void restart();
 
 		void update(float delta) override;
-		void draw(float x, float y, const std::shared_ptr<Camera> &cam) override;
+		void draw(float x, float y, const std::shared_ptr<peach::Camera> &cam) override;
 	};
-} // namespace funkin::scenes
+} // namespace peach::scenes

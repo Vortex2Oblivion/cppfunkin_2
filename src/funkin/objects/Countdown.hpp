@@ -1,7 +1,7 @@
 #pragma once
 
+#include "Group.hpp"
 #include "eventpp/callbacklist.h"
-#include "funkin/Group.hpp"
 
 namespace funkin::objects {
 	enum class CountdownTick : uint8_t {
@@ -10,7 +10,7 @@ namespace funkin::objects {
 		ONE,
 		GO
 	};
-	class Countdown : public Group<> {
+	class Countdown : public peach::Group<> {
 	public:
 		explicit Countdown(float beatLength, float x = 0.0f, float y = 0.0f);
 		~Countdown() override;
@@ -26,4 +26,4 @@ namespace funkin::objects {
 		std::shared_ptr<Sprite> setSprite = nullptr;
 		std::shared_ptr<Sprite> goSprite = nullptr;
 	};
-} // namespace funkin::objects
+} // namespace peach::objects

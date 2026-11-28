@@ -4,11 +4,11 @@
 #include <string>
 
 #include "Character.hpp"
-#include "funkin/Group.hpp"
+#include "Group.hpp"
 
 
 namespace funkin::objects {
-	class Stage : public Group<Sprite> {
+	class Stage : public peach::Group<> {
 	public:
 		explicit Stage(const std::string &stageName, const std::shared_ptr<Character> &boyfriend = nullptr,
 					   const std::shared_ptr<Character> &dad = nullptr, const std::shared_ptr<Character> &girlfriend = nullptr);
@@ -25,4 +25,4 @@ namespace funkin::objects {
 		}
 	};
 
-} // namespace funkin::objects
+} // namespace peach::objects

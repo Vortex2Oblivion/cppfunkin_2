@@ -1,10 +1,10 @@
 #pragma once
 
-#include "funkin/Sprite.hpp"
+#include "Sprite.hpp"
 
 
 namespace funkin::objects::notes {
-	class StrumNote : public Sprite {
+	class StrumNote : public peach::Sprite {
 		public:
 			explicit StrumNote(uint8_t lane);
 			~StrumNote() override;

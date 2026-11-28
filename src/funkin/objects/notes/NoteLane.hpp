@@ -3,16 +3,16 @@
 #include <memory>
 #include <vector>
 
+#include "Group.hpp"
 #include "Note.hpp"
 #include "eventpp/callbacklist.h"
-#include "funkin/Group.hpp"
 #include "funkin/data/Song.hpp"
 #include "funkin/game/Conductor.hpp"
 #include "raylib.h"
 
 namespace funkin::objects::notes {
 	class NoteField;
-	class NoteLane : public Group<> {
+	class NoteLane : public peach::Group<> {
 		friend class NoteField;
 
 	public:

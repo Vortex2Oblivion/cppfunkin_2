@@ -4,9 +4,7 @@
 #include <iostream>
 
 #include "NoteField.hpp"
-#include "StrumNote.hpp"
-#include "funkin/game/Conductor.hpp"
-#include "funkin/utilities/Tween.hpp"
+#include "utilities/Tween.hpp"
 
 
 namespace funkin::objects::notes {
@@ -227,4 +225,4 @@ namespace funkin::objects::notes {
 
 		PARENT_SAFE_CALL(calculateAccuracy)
 	}
-} // namespace funkin::objects::notes
+} // namespace peach::objects::notes

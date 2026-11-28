@@ -1,4 +1,4 @@
-#include "HealthIcon.hpp"
+#include "funkin/objects/HealthIcon.hpp"
 
 namespace funkin::objects {
 	HealthIcon::HealthIcon(const float x, const float y, const std::string &character) : Sprite(x, y) {
@@ -17,4 +17,4 @@ namespace funkin::objects {
 	}
 
 	HealthIcon::~HealthIcon() = default;
-} // namespace funkin::objects
+} // namespace peach::objects

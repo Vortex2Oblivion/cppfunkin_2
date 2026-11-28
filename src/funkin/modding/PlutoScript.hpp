@@ -5,7 +5,7 @@
 #include <filesystem>
 
 
-#include "funkin/Sprite.hpp"
+#include "Sprite.hpp"
 #include "sol/sol.hpp"
 
 namespace funkin::modding {
@@ -57,9 +57,9 @@ namespace funkin::modding {
 		sol::state state;
 		static std::vector<PlutoScript *> activeScripts;
 
-		template<typename T = Sprite>
+		template<typename T = peach::Sprite>
 		sol::usertype<T> bindSpriteSubclass(sol::state *_state, std::string name) {
-			static_assert(std::is_base_of_v<Sprite, T>, "T must inherit from Sprite");
+			static_assert(std::is_base_of_v<peach::Sprite, T>, "T must inherit from Sprite");
 			auto luaType = _state->new_usertype<T>(name);
 			luaType.set("alive", &T::alive);
 			luaType.set("ID", &T::ID);
@@ -104,4 +104,4 @@ namespace funkin::modding {
 			return luaType;
 		}
 	};
-} // namespace funkin::modding
+} // namespace peach::modding

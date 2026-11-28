@@ -1,7 +1,5 @@
 #include "Note.hpp"
 
-#include <iostream>
-
 namespace funkin::objects::notes {
 	float Note::pixelsPerMS = 0.45f;
 
@@ -49,7 +47,7 @@ namespace funkin::objects::notes {
 		}
 	}
 
-	void Note::draw(const float x, const float y, const std::shared_ptr<Camera> &cam) {
+	void Note::draw(const float x, const float y, const std::shared_ptr<peach::Camera> &cam) {
 		const bool shouldScissor = sustainNote && clipStrum != nullptr;
 		if (shouldScissor) {
 			const int yScissor = static_cast<int>(
@@ -72,4 +70,4 @@ namespace funkin::objects::notes {
 			EndScissorMode();
 		}
 	}
-} // namespace funkin::objects::notes
+} // namespace peach::objects::notes

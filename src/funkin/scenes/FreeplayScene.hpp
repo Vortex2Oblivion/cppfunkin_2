@@ -1,10 +1,10 @@
 #pragma once
 
+#include "../objects/AlphabetList.hpp"
 #include "FunkinScene.hpp"
-#include "funkin/Text.hpp"
+#include "Text.hpp"
 #include "funkin/modding/PlutoScript.hpp"
 #include "funkin/objects/HealthIcon.hpp"
-#include "funkin/ui/AlphabetList.hpp"
 #include "nlohmann/json.hpp"
 
 namespace funkin::scenes {
@@ -26,7 +26,7 @@ namespace funkin::scenes {
 		std::vector<std::shared_ptr<objects::HealthIcon>> icons = {};
 
 		std::shared_ptr<Sprite> menuBG = nullptr;
-		std::shared_ptr<Text> difficultyText = nullptr;
+		std::shared_ptr<peach::Text> difficultyText = nullptr;
 
 		uint8_t currentDifficulty = 0;
 

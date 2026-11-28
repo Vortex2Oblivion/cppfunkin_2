@@ -134,4 +134,4 @@ namespace funkin::game {
 			onBeatHit(beat);
 		}
 	}
-} // namespace funkin::game
+} // namespace peach::game

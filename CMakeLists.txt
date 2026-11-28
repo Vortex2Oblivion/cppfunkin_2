@@ -68,21 +68,14 @@ if (WIN32)
     target_link_libraries(${PROJECT_NAME} dwmapi)
 endif (WIN32)
 
-#set(PLATFORM "SDL" CACHE STRING "" FORCE)
-#set(GRAPHICS "GRAPHICS_API_OPENGL_ES2" CACHE STRING "" FORCE)
-
-add_compile_definitions(SUPPORT_BUSY_WAIT_LOOP)
-add_subdirectory(external/raylib)
-target_link_libraries(${PROJECT_NAME} raylib)
-
-add_subdirectory(external/json)
-target_link_libraries(${PROJECT_NAME} nlohmann_json)
-
-add_subdirectory(external/pugixml)
-target_link_libraries(${PROJECT_NAME} pugixml)
+add_subdirectory(external/peach)
+target_link_libraries(${PROJECT_NAME} peach)
 
 add_subdirectory(external/eventpp)
 target_link_libraries(${PROJECT_NAME} eventpp)
+
+add_subdirectory(external/json)
+target_link_libraries(${PROJECT_NAME} nlohmann_json)
 
 add_subdirectory(external/sol2)
 target_link_libraries(${PROJECT_NAME} sol2)

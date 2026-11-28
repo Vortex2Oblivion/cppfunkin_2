@@ -2,14 +2,14 @@
 
 #include <fstream>
 
+#include "../objects/AlphabetList.hpp"
+#include "Game.hpp"
 #include "MainMenuScene.hpp"
 #include "PlayScene.hpp"
-#include "funkin/Game.hpp"
-#include "funkin/Text.hpp"
-#include "funkin/sound/SoundManager.hpp"
-#include "funkin/ui/AlphabetList.hpp"
+#include "Text.hpp"
 #include "nlohmann/json.hpp"
 #include "raylib.h"
+#include "sound/SoundManager.hpp"
 
 using json = nlohmann::json;
 
@@ -79,7 +79,7 @@ namespace funkin::scenes {
 
 		script->call("onCreateSongs");
 
-		difficultyText = std::make_shared<Text>(0, 0, "");
+		difficultyText = std::make_shared<peach::Text>(0, 0, "");
 		difficultyText->loadFont("assets/fonts/vcr.ttf");
 		difficultyText->borderSize = 2;
 		difficultyText->size = 22.0f;
@@ -100,9 +100,9 @@ namespace funkin::scenes {
 			PlayScene::songData = data::Song::parseVSlice(currentSong.charts[difficulty], currentSong.metas[difficulty], difficulty);
 			PlayScene::songName = currentSong.name;
 
-			Game::switchScene(std::make_unique<PlayScene>());
+			peach::Game::switchScene(std::make_unique<PlayScene>());
 		} else if (IsKeyPressed(KEY_ESCAPE) || IsKeyPressed(KEY_BACKSPACE)) {
-			Game::switchScene(std::make_unique<MainMenuScene>());
+			peach::Game::switchScene(std::make_unique<MainMenuScene>());
 		} else if (IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A)) {
 			if (currentDifficulty == 0) {
 				currentDifficulty = currentSong.difficulties.size() - 1;
@@ -124,7 +124,7 @@ namespace funkin::scenes {
 		}
 
 		difficultyText->setText(currentSong.difficulties[currentDifficulty]);
-		difficultyText->screenCenter(math::Axes::X);
+		difficultyText->screenCenter(peach::math::Axes::X);
 
 		for (size_t i = 0; i < songTexts->size(); i++) {
 			icons[i]->position = songTexts->members[i]->position;
@@ -132,7 +132,8 @@ namespace funkin::scenes {
 			auto [x, y] = songTexts->members[i]->getSize();
 
 			icons[i]->position.x += x;
-			icons[i]->centerOn(Rectangle{.x = 0.0f, .y = songTexts->members[i]->position.y, .width = 0.0f, .height = y}, math::Axes::Y);
+			icons[i]->centerOn(Rectangle{.x = 0.0f, .y = songTexts->members[i]->position.y, .width = 0.0f, .height = y},
+							   peach::math::Axes::Y);
 		}
 		menuBG->color = ColorLerp(menuBG->color, songs[songTexts->currentSelected].color, 0.045f * (delta / (1.0f / 60.0f)));
 	}

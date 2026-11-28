@@ -3,14 +3,14 @@
 #include <memory>
 #include <string>
 
-#include "funkin/Sprite.hpp"
+#include "Sprite.hpp"
 #include "funkin/modding/PlutoScript.hpp"
 
 namespace funkin::objects {
 
 	enum class CharacterType { BOYFRIEND, DAD, GIRLFRIEND };
 
-	class Character : public Sprite {
+	class Character : public peach::Sprite {
 	public:
 		Character(float x, float y, const std::string &characterName, CharacterType type);
 		~Character() override;
@@ -36,4 +36,4 @@ namespace funkin::objects {
 		bool danced = false;
 	};
 
-} // namespace funkin::objects
+} // namespace peach::objects

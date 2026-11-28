@@ -1,11 +1,11 @@
 #pragma once
 
-#include "HealthIcon.hpp"
-#include "funkin/Group.hpp"
-#include "funkin/ui/Bar.hpp"
+#include "funkin/objects/HealthIcon.hpp"
+#include "Group.hpp"
+#include "ui/Bar.hpp"
 
 namespace funkin::objects {
-	class HealthBar : public Group<> {
+	class HealthBar : public peach::Group<> {
 	public:
 		HealthBar(float x, float y, Color colorLeft, Color colorRight, const std::string& iconLeft, const std::string& iconRight);
 		~HealthBar() override;
@@ -14,7 +14,7 @@ namespace funkin::objects {
 		float iconOffset = 26.0f;
 		float iconScale = 1.125f;
 
-		std::shared_ptr<ui::Bar> bar = nullptr;
+		std::shared_ptr<peach::ui::Bar> bar = nullptr;
 
 		std::shared_ptr<HealthIcon> iconLeft = nullptr;
 		std::shared_ptr<HealthIcon> iconRight = nullptr;
@@ -23,4 +23,4 @@ namespace funkin::objects {
 
 		void update(float delta) override;
 	};
-} // namespace funkin::objects
+} // namespace peach::objects

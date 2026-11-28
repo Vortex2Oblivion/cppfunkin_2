@@ -1,10 +1,10 @@
 #include "MainMenuScene.hpp"
 
+#include "../objects/Alphabet.hpp"
 #include "FreeplayScene.hpp"
+#include "Game.hpp"
 #include "PlayScene.hpp"
-#include "funkin/Game.hpp"
-#include "funkin/objects/Alphabet.hpp"
-#include "funkin/sound/SoundManager.hpp"
+#include "sound/SoundManager.hpp"
 
 namespace funkin::scenes {
 	MainMenuScene::MainMenuScene() = default;
@@ -35,7 +35,7 @@ namespace funkin::scenes {
 			menuButton->animation.addByPrefix("idle", item + " idle", 24, true);
 			menuButton->animation.addByPrefix("selected", item + " selected", 24, true);
 			menuButton->animation.play("idle");
-			menuButton->screenCenter(math::Axes::X);
+			menuButton->screenCenter(peach::math::Axes::X);
 			menuButton->position.y = top + spacing * static_cast<float>(i);
 			menuButton->scrollFactor.y = 0.4f;
 			menuButton->ID = i;
@@ -52,9 +52,9 @@ namespace funkin::scenes {
 		} else if (IsKeyPressed(KEY_DOWN)) {
 			changeSelection(1);
 		} else if (IsKeyPressed(KEY_ENTER)) {
-			Game::switchScene(std::make_unique<FreeplayScene>());
+			peach::Game::switchScene(std::make_unique<FreeplayScene>());
 		}
-		Game::defaultCamera->target = Vector2Lerp(Game::defaultCamera->target, menuButtons->members[curSelected]->getMidpoint(),
+		peach::Game::defaultCamera->target = Vector2Lerp(peach::Game::defaultCamera->target, menuButtons->members[curSelected]->getMidpoint(),
 												  1.0f - powf(1.0f - 0.06f, delta * 60.0f));
 	}
 
@@ -64,10 +64,10 @@ namespace funkin::scenes {
 			const auto menuButton = menuButtons->members[i];
 			menuButton->animation.play((i == static_cast<size_t>(curSelected)) ? "selected" : "idle", true);
 			menuButton->updateHitbox();
-			menuButton->screenCenter(math::Axes::X);
+			menuButton->screenCenter(peach::math::Axes::X);
 		}
 		if (change != 0) {
-			sound::SoundManager::playSound("assets/sounds/scrollMenu.ogg");
+			peach::sound::SoundManager::playSound("assets/sounds/scrollMenu.ogg");
 		}
 	}
-} // namespace funkin::scenes
+} // namespace peach::scenes

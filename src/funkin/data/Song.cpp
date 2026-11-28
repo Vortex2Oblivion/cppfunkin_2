@@ -1,4 +1,4 @@
-#include "Song.hpp"
+#include "funkin/data/Song.hpp"
 
 #include <fstream>
 #include <iostream>
@@ -49,8 +49,8 @@ namespace funkin::data {
 
 
 				float time = 1000.f * static_cast<float>(section) * (60.0f / static_cast<float>(song["bpm"]) / 4.0f) *
-											(sectionNotes.contains("lengthInSteps") ? static_cast<float>(sectionNotes["lengthInSteps"])
-																					: static_cast<float>(sectionNotes["sectionBeats"]) * 4);
+							 (sectionNotes.contains("lengthInSteps") ? static_cast<float>(sectionNotes["lengthInSteps"])
+																	 : static_cast<float>(sectionNotes["sectionBeats"]) * 4);
 				json parameters;
 				parameters["char"] = lastMustHit == 0 ? game::events::CameraTarget::DAD : game::events::CameraTarget::BOYFRIEND;
 

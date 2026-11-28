@@ -1,11 +1,11 @@
 #pragma once
 
-#include "funkin/Sprite.hpp"
+#include "Sprite.hpp"
 
 namespace funkin::objects {
-	class HealthIcon : public Sprite {
+	class HealthIcon : public peach::Sprite {
 	public:
 		HealthIcon(float x, float y, const std::string &character);
 		~HealthIcon() override;
 	};
-} // namespace funkin::objects
+} // namespace peach::objects

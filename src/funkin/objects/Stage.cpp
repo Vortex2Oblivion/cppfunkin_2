@@ -26,4 +26,4 @@ namespace funkin::objects {
 		character->position.x = x - character->hitbox.width / 2;
 		character->position.y = y - character->hitbox.height;
 	}
-} // namespace funkin::objects
+} // namespace peach::objects

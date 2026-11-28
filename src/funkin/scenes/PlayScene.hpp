@@ -1,11 +1,9 @@
 #pragma once
 
+
 #include "PauseSubScene.hpp"
-#include "funkin/Scene.hpp"
-#include "funkin/Text.hpp"
+#include "Text.hpp"
 #include "funkin/data/Song.hpp"
-#include "funkin/game/Conductor.hpp"
-#include "funkin/modding/PlutoScript.hpp"
 #include "funkin/objects/Countdown.hpp"
 #include "funkin/objects/HealthBar.hpp"
 #include "funkin/objects/Stage.hpp"
@@ -13,14 +11,14 @@
 
 
 namespace funkin::scenes {
-	class PlayScene : public Scene {
+	class PlayScene : public peach::Scene {
 		friend class PauseSubScene;
 
 	public:
 		explicit PlayScene();
 		~PlayScene() override;
 
-		std::shared_ptr<Conductor> conductor = nullptr;
+		std::shared_ptr<game::Conductor> conductor = nullptr;
 		std::vector<Music> tracks = {};
 		std::vector<data::EventData> events = {};
 		std::string difficulty;
@@ -30,8 +28,8 @@ namespace funkin::scenes {
 
 		std::shared_ptr<PauseSubScene> pauseSubScene = nullptr;
 		std::shared_ptr<objects::HealthBar> healthBar = nullptr;
-		std::shared_ptr<Text> scoreText = nullptr;
-		std::shared_ptr<Group<Sprite>> comboGroup = nullptr;
+		std::shared_ptr<peach::Text> scoreText = nullptr;
+		std::shared_ptr<Group> comboGroup = nullptr;
 
 		bool easingCameraZoom = false;
 
@@ -41,7 +39,7 @@ namespace funkin::scenes {
 		float defaultHUDZoom = 1.0f;
 		float hudZoomIntensity = 0.03f;
 
-		std::shared_ptr<Camera> camHUD = nullptr;
+		std::shared_ptr<peach::Camera> camHUD = nullptr;
 
 		std::shared_ptr<objects::Stage> stage = nullptr;
 

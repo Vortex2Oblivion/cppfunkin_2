@@ -1,11 +1,11 @@
-#include "Countdown.hpp"
+#include "funkin/objects/Countdown.hpp"
 
 #include <array>
 #include <format>
 
-#include "funkin/sound/SoundManager.hpp"
-#include "funkin/utilities/Timer.hpp"
-#include "funkin/utilities/Tween.hpp"
+#include "sound/SoundManager.hpp"
+#include "utilities/Timer.hpp"
+#include "utilities/Tween.hpp"
 
 namespace funkin::objects {
 	Countdown::Countdown(const float beatLength, const float x, const float y) : Group(x, y) {
@@ -38,14 +38,14 @@ namespace funkin::objects {
 		std::array<std::shared_ptr<Sprite>, 4> countdownSprites = {nullptr, std::ref(readySprite), std::ref(setSprite), std::ref(goSprite)};
 		for (uint8_t i = 0; i < 4; i++) {
 			std::array<std::string, 4> countdownSounds = {"THREE", "TWO", "ONE", "GO"};
-			utilities::Timer::create(static_cast<float>(i + 1) * beatLength, [countdownSprites, i, this, countdownSounds] {
-				sound::SoundManager::playSound(std::format("assets/sounds/intro{}.ogg", countdownSounds[i]));
+			peach::utilities::Timer::create(static_cast<float>(i + 1) * beatLength, [countdownSprites, i, this, countdownSounds] {
+				peach::sound::SoundManager::playSound(std::format("assets/sounds/intro{}.ogg", countdownSounds[i]));
 				onTick(static_cast<CountdownTick>(i));
 				if (countdownSprites[i] == nullptr) {
 					return;
 				}
 				countdownSprites[i]->alpha = 1.0f;
-				utilities::Tween::create({{&countdownSprites[i]->alpha, 0.0f}}, beatLength, EASE_IN_OUT_CUBIC, [i, this] {
+				peach::utilities::Tween::create({{&countdownSprites[i]->alpha, 0.0f}}, beatLength, EASE_IN_OUT_CUBIC, [i, this] {
 					if (i == static_cast<uint8_t>(CountdownTick::GO)) {
 						onFinish();
 					}
@@ -53,4 +53,4 @@ namespace funkin::objects {
 			})->start();
 		}
 	}
-} // namespace funkin::objects
+} // namespace peach::objects

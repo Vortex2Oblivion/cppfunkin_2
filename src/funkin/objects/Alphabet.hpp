@@ -1,10 +1,10 @@
 #pragma once
 
-#include "funkin//Sprite.hpp"
-#include "funkin/Group.hpp"
+#include "Group.hpp"
+#include "Sprite.hpp"
 
 namespace funkin::objects {
-	class AlphabetCharacter : public Sprite {
+	class AlphabetCharacter : public peach::Sprite {
 	public:
 		AlphabetCharacter(float x, float y, char character, bool bold = true);
 		~AlphabetCharacter() override;
@@ -17,7 +17,7 @@ namespace funkin::objects {
 		char character;
 	};
 
-	class Alphabet : public Group<AlphabetCharacter> {
+	class Alphabet : public peach::Group<AlphabetCharacter> {
 	public:
 		Alphabet(float x, float y, const std::string &text, bool bold = true);
 		~Alphabet() override;
@@ -34,7 +34,7 @@ namespace funkin::objects {
 		Vector2 startPosition = Vector2Zero();
 
 		std::string getText();
-		Vector2 getSize() const;
+		[[nodiscard]] Vector2 getSize() const;
 
 		void setText(const std::string &newText);
 
@@ -44,4 +44,4 @@ namespace funkin::objects {
 		std::string text;
 	};
 
-} // namespace funkin::objects
+} // namespace peach::objects

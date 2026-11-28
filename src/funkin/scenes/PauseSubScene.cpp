@@ -1,12 +1,12 @@
 #include "PauseSubScene.hpp"
 
+#include "../objects/AlphabetList.hpp"
 #include "FreeplayScene.hpp"
+#include "Game.hpp"
+#include "Group.hpp"
 #include "MainMenuScene.hpp"
 #include "PlayScene.hpp"
-#include "funkin/Game.hpp"
-#include "funkin/Group.hpp"
-#include "funkin/Scene.hpp"
-#include "funkin/ui/AlphabetList.hpp"
+#include "Scene.hpp"
 #include "raylib.h"
 
 namespace funkin::scenes {
@@ -24,16 +24,16 @@ namespace funkin::scenes {
 
 	void PauseSubScene::close() {
 		pending_close = true;
-		Game::defaultCamera->flashAlpha = 0.5;
-		Game::defaultCamera->flashColor = BLACK;
-		Game::defaultCamera->flashDuration = 0.1;
+		peach::Game::defaultCamera->flashAlpha = 0.5;
+		peach::Game::defaultCamera->flashColor = BLACK;
+		peach::Game::defaultCamera->flashDuration = 0.1;
 		// parentScene->remove(this);
 	}
-	void PauseSubScene::restart() { Game::switchScene(std::make_unique<PlayScene>()); }
+	void PauseSubScene::restart() { peach::Game::switchScene(std::make_unique<PlayScene>()); }
 
-	void PauseSubScene::exit() { Game::switchScene(std::make_unique<FreeplayScene>()); }
+	void PauseSubScene::exit() { peach::Game::switchScene(std::make_unique<FreeplayScene>()); }
 
-	void PauseSubScene::draw(const float x, const float y, const std::shared_ptr<Camera> &cam) {
+	void PauseSubScene::draw(const float x, const float y, const std::shared_ptr<peach::Camera> &cam) {
 		DrawRectangle(0, 0, GetRenderWidth(), GetRenderHeight(), ColorAlpha(BLACK, 0.5));
 		Scene::draw(x, y, cam);
 	}
@@ -62,4 +62,4 @@ namespace funkin::scenes {
 			exit();
 		}
 	}
-} // namespace funkin::scenes
+} // namespace peach::scenes

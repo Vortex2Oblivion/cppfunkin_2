@@ -1,6 +1,6 @@
 #include "AlphabetList.hpp"
-#include "funkin/Group.hpp"
-#include "funkin/sound/SoundManager.hpp"
+#include "Group.hpp"
+#include "sound/SoundManager.hpp"
 
 namespace funkin {
 	AlphabetList::AlphabetList(const float x, const float y) : Group(x, y) {}
@@ -39,7 +39,7 @@ namespace funkin {
 	void AlphabetList::changeSelection(const int change) {
 		currentSelected = static_cast<uint8_t>(Wrap(static_cast<float>(currentSelected + change), 0, static_cast<float>(size())));
 		if (change != 0)
-			sound::SoundManager::playSound("assets/sounds/scrollMenu.ogg");
+			peach::sound::SoundManager::playSound("assets/sounds/scrollMenu.ogg");
 
 		int i = 0;
 		for (const auto &member: members) {
@@ -50,4 +50,4 @@ namespace funkin {
 			}
 		}
 	}
-} // namespace funkin
+} // namespace peach

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "funkin/Scene.hpp"
-#include "funkin/game/Conductor.hpp"
+#include "../game/Conductor.hpp"
+#include "Scene.hpp"
 
 namespace funkin::scenes {
-	class FunkinScene : public Scene {
+	class FunkinScene : public peach::Scene {
 	public:
 		FunkinScene();
 		~FunkinScene() override;
@@ -13,4 +13,4 @@ namespace funkin::scenes {
 
 		static std::shared_ptr<game::Conductor> conductor;
 	};
-} // namespace funkin::scenes
+} // namespace peach::scenes

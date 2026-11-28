@@ -1,18 +1,11 @@
 #include "PlayScene.hpp"
 
-#include "MainMenuScene.hpp"
-#include "funkin/Game.hpp"
-#include "funkin/Scene.hpp"
-#include "funkin/data/Song.hpp"
-#include "funkin/game/Conductor.hpp"
+#include "Game.hpp"
+#include "Text.hpp"
 #include "funkin/game/events/CameraTarget.hpp"
-#include "funkin/objects/Character.hpp"
-#include "funkin/objects/Stage.hpp"
-#include "funkin/objects/notes/NoteField.hpp"
-#include "funkin/sound/SoundManager.hpp"
-#include "funkin/utilities/CoolUtil.hpp"
-#include "funkin/utilities/Timer.hpp"
-#include "funkin/utilities/Tween.hpp"
+#include "funkin/objects/HealthBar.hpp"
+#include "sound/SoundManager.hpp"
+#include "utilities/Tween.hpp"
 
 namespace funkin::scenes {
 
@@ -37,8 +30,8 @@ namespace funkin::scenes {
 			}
 		}
 
-		camHUD = std::make_shared<Camera>();
-		Game::cameras.push_back(camHUD);
+		camHUD = std::make_shared<peach::Camera>();
+		peach::Game::cameras.push_back(camHUD);
 
 		setOnScripts("camHUD", camHUD);
 
@@ -69,14 +62,14 @@ namespace funkin::scenes {
 		add(stage);
 		scripts.push_back(stage->script);
 
-		defaultZoom = Game::defaultCamera->zoom;
+		defaultZoom = peach::Game::defaultCamera->zoom;
 
-		scoreText = std::make_shared<Text>(0, GetRenderHeight() - 55, "Score: 0 | Misses: 0 | Accuracy: 100.00%");
+		scoreText = std::make_shared<peach::Text>(0, GetRenderHeight() - 55, "Score: 0 | Misses: 0 | Accuracy: 100.00%");
 		scoreText->camera = camHUD;
 		scoreText->borderSize = 2.0f;
 		scoreText->size = 20.0f;
 		scoreText->loadFont("assets/fonts/vcr.ttf");
-		scoreText->screenCenter(math::Axes::X);
+		scoreText->screenCenter(peach::math::Axes::X);
 
 		healthBar = std::make_shared<objects::HealthBar>(0, scoreText->position.y - 30, dad->barColor, boyfriend->barColor,
 														 dad->characterIcon, boyfriend->characterIcon);
@@ -146,7 +139,7 @@ namespace funkin::scenes {
 
 				if (!note->sustainNote) {
 
-					std::vector<std::string> splitCombo = utilities::CoolUtil::split(std::to_string(playerField->combo), "");
+					std::vector<std::string> splitCombo = peach::utilities::CoolUtil::split(std::to_string(playerField->combo), "");
 					std::ranges::reverse(splitCombo);
 
 					uint8_t loop = 1;
@@ -161,9 +154,9 @@ namespace funkin::scenes {
 
 						comboGroup->add(comboSpr);
 
-						utilities::Timer::create(conductor->crochet / 1000.0f, [comboSpr, this] {
-							utilities::Tween::create({{&comboSpr->alpha, 0.0f}}, 0.2f, EASE_LINEAR,
-													 [this, comboSpr] { comboGroup->remove(comboSpr); });
+						peach::utilities::Timer::create(conductor->crochet / 1000.0f, [comboSpr, this] {
+							peach::utilities::Tween::create({{&comboSpr->alpha, 0.0f}}, 0.2f, EASE_LINEAR,
+															[this, comboSpr] { comboGroup->remove(comboSpr); });
 						})->start();
 						loop++;
 					}
@@ -189,9 +182,9 @@ namespace funkin::scenes {
 					ratingSpr->velocity.x = static_cast<float>(GetRandomValue(-5, 5));
 					comboGroup->add(ratingSpr);
 
-					utilities::Timer::create(conductor->crochet / 1000.0f, [ratingSpr, this] {
-						utilities::Tween::create({{&ratingSpr->alpha, 0.0f}}, 0.2, EASE_LINEAR,
-												 [ratingSpr, this] { comboGroup->remove(ratingSpr); });
+					peach::utilities::Timer::create(conductor->crochet / 1000.0f, [ratingSpr, this] {
+						peach::utilities::Tween::create({{&ratingSpr->alpha, 0.0f}}, 0.2, EASE_LINEAR,
+														[ratingSpr, this] { comboGroup->remove(ratingSpr); });
 					})->start();
 				}
 			});
@@ -203,7 +196,7 @@ namespace funkin::scenes {
 				} else {
 					boyfriend->animation.play(anims[note->lane], true);
 				}
-				sound::SoundManager::playSound(std::format("assets/sounds/missnote{}.ogg", GetRandomValue(1, 3)));
+				peach::sound::SoundManager::playSound(std::format("assets/sounds/missnote{}.ogg", GetRandomValue(1, 3)));
 				boyfriend->holdTimer = 0.0f;
 				SetMusicVolume(voicesPlayer, 0.0f);
 			});
@@ -235,8 +228,8 @@ namespace funkin::scenes {
 
 			constexpr float maxZoom = 1.35f;
 
-			if (!easingCameraZoom && Game::defaultCamera->zoom < maxZoom * defaultZoom && beat % 4 == 0) {
-				Game::defaultCamera->zoom += zoomIntensity * defaultZoom;
+			if (!easingCameraZoom && peach::Game::defaultCamera->zoom < maxZoom * defaultZoom && beat % 4 == 0) {
+				peach::Game::defaultCamera->zoom += zoomIntensity * defaultZoom;
 			}
 
 			if (camHUD->zoom < maxZoom * defaultHUDZoom && beat % 4 == 0) {
@@ -296,7 +289,7 @@ namespace funkin::scenes {
 		constexpr float decayRate = 0.95f;
 		const float dt = 60.0f * delta;
 
-		Game::defaultCamera->zoom = Lerp(defaultZoom, Game::defaultCamera->zoom, pow(decayRate, dt));
+		peach::Game::defaultCamera->zoom = Lerp(defaultZoom, peach::Game::defaultCamera->zoom, pow(decayRate, dt));
 		camHUD->zoom = Lerp(defaultHUDZoom, camHUD->zoom, pow(decayRate, dt));
 
 
@@ -304,7 +297,7 @@ namespace funkin::scenes {
 			auto event = events.front();
 			if (event.name == "ZoomCamera") {
 				const float zoom =
-						event.parameters.contains("zoom") ? static_cast<float>(event.parameters["zoom"]) : Game::defaultCamera->zoom;
+						event.parameters.contains("zoom") ? static_cast<float>(event.parameters["zoom"]) : peach::Game::defaultCamera->zoom;
 
 				const float duration = event.parameters.contains("duration") ? static_cast<float>(event.parameters["duration"]) : 0.0f;
 
@@ -315,8 +308,8 @@ namespace funkin::scenes {
 
 
 				easingCameraZoom = true;
-				utilities::Tween::create({{&Game::defaultCamera->zoom, zoom}}, conductor->stepCrochet / 1000.0f * duration,
-										 utilities::Tween::easeFromString(ease), [this] { easingCameraZoom = false; });
+				peach::utilities::Tween::create({{&peach::Game::defaultCamera->zoom, zoom}}, conductor->stepCrochet / 1000.0f * duration,
+												peach::utilities::Tween::easeFromString(ease), [this] { easingCameraZoom = false; });
 
 			} else if (event.name == "FocusCamera") {
 				Vector2 target = Vector2Zero();
@@ -346,7 +339,7 @@ namespace funkin::scenes {
 						break;
 				}
 
-				Game::defaultCamera->follow = target;
+				peach::Game::defaultCamera->follow = target;
 			} else if (event.name == "Change BPM") {
 				conductor->changeBPM(event.parameters["newBPM"]);
 			}
@@ -360,6 +353,6 @@ namespace funkin::scenes {
 	void PlayScene::updateScoreText() const {
 		scoreText->setText(TextFormat("Score: %d | Misses: %d | Accuracy: %.2f%%", playerField->getScore(), playerField->getMisses(),
 									  playerField->accuracy));
-		scoreText->screenCenter(math::Axes::X);
+		scoreText->screenCenter(peach::math::Axes::X);
 	}
 } // namespace funkin::scenes

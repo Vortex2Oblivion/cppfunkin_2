@@ -1,6 +1,5 @@
 #include "NoteField.hpp"
 
-#include "rlgl.h"
 
 namespace funkin::objects::notes {
 	NoteField::NoteField(const float x, const float y, const uint8_t keyCount, const float speed,
@@ -59,4 +58,4 @@ namespace funkin::objects::notes {
 			lane->botplay = value;
 		}
 	}
-} // namespace funkin::objects::notes
+} // namespace peach::objects::notes

@@ -1,7 +1,5 @@
 #include "Character.hpp"
 
-#include "funkin/modding/PlutoScript.hpp"
-
 namespace funkin::objects {
 	Character::Character(const float x, const float y, const std::string &characterName, const CharacterType type) : Sprite(x, y) {
 		this->characterName = characterName;
@@ -76,4 +74,4 @@ namespace funkin::objects {
 			holdTimer += delta;
 		}
 	}
-} // namespace funkin::objects
+} // namespace peach::objects

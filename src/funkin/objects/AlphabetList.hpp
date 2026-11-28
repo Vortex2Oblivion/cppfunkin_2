@@ -1,11 +1,11 @@
 #pragma once
 
-#include "funkin/Group.hpp"
 #include "funkin/objects/Alphabet.hpp"
+#include "Group.hpp"
 
 namespace funkin {
 	using Alphabet = objects::Alphabet;
-	class AlphabetList : public Group<Alphabet> {
+	class AlphabetList : public peach::Group<Alphabet> {
 	public:
 		AlphabetList(float x, float y);
 		explicit AlphabetList();

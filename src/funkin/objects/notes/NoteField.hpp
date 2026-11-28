@@ -1,12 +1,11 @@
 #pragma once
 
+#include "Group.hpp"
 #include "NoteLane.hpp"
-#include "funkin/Group.hpp"
 #include "funkin/data/Song.hpp"
 
 namespace funkin::objects::notes {
-	class NoteLane;
-	class NoteField : public Group<NoteLane> {
+	class NoteField : public peach::Group<NoteLane> {
 		friend class NoteLane;
 
 	public:
@@ -34,4 +33,4 @@ namespace funkin::objects::notes {
 		size_t interactedNotes = 0;
 		float notesHit = 0;
 	};
-} // namespace funkin::objects::notes
+} // namespace peach::objects::notes

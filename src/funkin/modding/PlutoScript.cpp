@@ -3,8 +3,8 @@
 #include <filesystem>
 #include <iostream>
 
-#include "funkin/Game.hpp"
 #include "funkin/objects/Stage.hpp"
+#include "Game.hpp"
 #include "raylib.h"
 
 #ifndef u_char
@@ -253,22 +253,22 @@ namespace funkin::modding {
 		lua_Texture.set("mipmaps", &Texture::mipmaps);
 		lua_Texture.set("format", &Texture::format);
 
-		auto lua_Camera = state.new_usertype<Camera>("Camera");
-		lua_Camera.set("angle", &Camera::angle);
-		lua_Camera.set("zoom", &Camera::zoom);
-		lua_Camera.set("target", &Camera::target);
-		lua_Camera.set("position", &Camera::position);
-		lua_Camera.set("follow", &Camera::follow);
-		lua_Camera.set("blend", &Camera::blend);
-		lua_Camera.set("backgroundColor", &Camera::backgroundColor);
-		lua_Camera.set("color", &Camera::color);
-		lua_Camera.set("shaders", &Camera::shaders);
-		lua_Camera.set("flash", &Camera::flash);
-		lua_Camera.set("containsPoint", &Camera::containsPoint);
-		lua_Camera.set("getScreenToWorld", &Camera::getScreenToWorld);
-		lua_Camera.set("getWorldToScreen", &Camera::getWorldToScreen);
-		lua_Camera.set("getCamera", &Camera::getCamera);
-		lua_Camera.set("getRenderTexture", &Camera::getRenderTexture);
+		auto lua_Camera = state.new_usertype<peach::Camera>("Camera");
+		lua_Camera.set("angle", &peach::Camera::angle);
+		lua_Camera.set("zoom", &peach::Camera::zoom);
+		lua_Camera.set("target", &peach::Camera::target);
+		lua_Camera.set("position", &peach::Camera::position);
+		lua_Camera.set("follow", &peach::Camera::follow);
+		lua_Camera.set("blend", &peach::Camera::blend);
+		lua_Camera.set("backgroundColor", &peach::Camera::backgroundColor);
+		lua_Camera.set("color", &peach::Camera::color);
+		lua_Camera.set("shaders", &peach::Camera::shaders);
+		lua_Camera.set("flash", &peach::Camera::flash);
+		lua_Camera.set("containsPoint", &peach::Camera::containsPoint);
+		lua_Camera.set("getScreenToWorld", &peach::Camera::getScreenToWorld);
+		lua_Camera.set("getWorldToScreen", &peach::Camera::getWorldToScreen);
+		lua_Camera.set("getCamera", &peach::Camera::getCamera);
+		lua_Camera.set("getRenderTexture", &peach::Camera::getRenderTexture);
 
 		auto lua_BlendMode = state.new_enum<BlendMode>("BlendMode", {BIND_ENUM(BLEND_ALPHA), BIND_ENUM(BLEND_ADDITIVE),
 																	 BIND_ENUM(BLEND_MULTIPLIED), BIND_ENUM(BLEND_ADD_COLORS),
@@ -282,13 +282,13 @@ namespace funkin::modding {
 										  BIND_ENUM(SHADER_UNIFORM_UIVEC2), BIND_ENUM(SHADER_UNIFORM_UIVEC3),
 										  BIND_ENUM(SHADER_UNIFORM_UIVEC4), BIND_ENUM(SHADER_UNIFORM_SAMPLER2D)});
 
-		// funkin
+		// peach
 
-		auto lua_Game = state.new_usertype<Game>("Game");
-		lua_Game.set("defaultCamera", sol::var(std::ref(Game::defaultCamera)));
+		auto lua_Game = state.new_usertype<peach::Game>("Game");
+		lua_Game.set("defaultCamera", sol::var(std::ref(peach::Game::defaultCamera)));
 
-		auto lua_Sprite = bindSpriteSubclass<Sprite>(&state, "Sprite");
-		lua_Sprite.set("new", [](float x, float y) { return std::make_shared<Sprite>(x, y); });
+		auto lua_Sprite = bindSpriteSubclass<peach::Sprite>(&state, "Sprite");
+		lua_Sprite.set("new", [](float x, float y) { return std::make_shared<peach::Sprite>(x, y); });
 
 		auto lua_Character = bindSpriteSubclass<objects::Character>(&state, "Character");
 		lua_Character.set("dancesLeftAndRight", &objects::Character::dancesLeftAndRight);
@@ -303,37 +303,37 @@ namespace funkin::modding {
 
 		auto lua_Stage = state.new_usertype<objects::Stage>("Stage");
 		lua_Stage.set("stageName", &objects::Stage::stageName);
-		lua_Stage.set("add", sol::overload(&objects::Stage::add<Sprite>, &objects::Stage::add<objects::Character>));
+		lua_Stage.set("add", sol::overload(&objects::Stage::add<peach::Sprite>, &objects::Stage::add<objects::Character>));
 		lua_Stage.set("snapToPosition", &objects::Stage::snapToPosition);
 
 
-		auto lua_AnimationController = state.new_usertype<game::AnimationController>("AnimationController");
-		lua_AnimationController.set("new", sol::constructors<game::AnimationController(Sprite *)>());
-		lua_AnimationController.set("isFinished", &game::AnimationController::isFinished);
+		auto lua_AnimationController = state.new_usertype<peach::animation::AnimationController>("AnimationController");
+		lua_AnimationController.set("new", sol::constructors<peach::animation::AnimationController(peach::Sprite *)>());
+		lua_AnimationController.set("isFinished", &peach::animation::AnimationController::isFinished);
 		lua_AnimationController.set("addByPrefix",
 									sol::overload(
-											[](game::AnimationController &animationController, const std::string &name,
+											[](peach::animation::AnimationController &animationController, const std::string &name,
 											   const std::string &prefix, const uint8_t framerate, const bool looped, sol::table indices) {
 												animationController.addByPrefix(name, prefix, framerate, looped,
 																				tableToVector<uint8_t>(std::move(indices)));
 											},
-											&game::AnimationController::addByPrefix));
-		lua_AnimationController.set("addOffset", [](game::AnimationController &animationController, const std::string &name, const float x,
+											&peach::animation::AnimationController::addByPrefix));
+		lua_AnimationController.set("addOffset", [](peach::animation::AnimationController &animationController, const std::string &name, const float x,
 													const float y) { animationController.addOffset(name, x, y); });
-		lua_AnimationController.set("loadSparrow", &game::AnimationController::loadSparrow);
-		lua_AnimationController.set("play", sol::overload([](game::AnimationController &animationController,
+		lua_AnimationController.set("loadSparrow", &peach::animation::AnimationController::loadSparrow);
+		lua_AnimationController.set("play", sol::overload([](peach::animation::AnimationController &animationController,
 															 const std::string &name) { animationController.play(name); },
-														  [](game::AnimationController &animationController, const std::string &name,
+														  [](peach::animation::AnimationController &animationController, const std::string &name,
 															 const bool force) { animationController.play(name, force); }));
 
 
 #define SHADER_SET(t)                                                                                                                      \
-	[](const std::shared_ptr<graphics::Shader> &shader, const std::string &uniform, const t value,                                         \
+	[](const std::shared_ptr<peach::graphics::Shader> &shader, const std::string &uniform, const t value,                                         \
 	   const ShaderUniformDataType uniformType) { shader->setValue(uniform, value, uniformType); }
 
-		auto lua_Shader = state.new_usertype<graphics::Shader>("Shader");
+		auto lua_Shader = state.new_usertype<peach::graphics::Shader>("Shader");
 
-		lua_Shader.set("new", [](const std::string &fragmentPath) { return std::make_shared<graphics::Shader>(fragmentPath); });
+		lua_Shader.set("new", [](const std::string &fragmentPath) { return std::make_shared<peach::graphics::Shader>(fragmentPath); });
 		lua_Shader.set("setValue", sol::overload(SHADER_SET(float), SHADER_SET(Vector2), SHADER_SET(Vector3), SHADER_SET(Vector4),
 												 SHADER_SET(Color), SHADER_SET(Matrix), SHADER_SET(Texture)));
 
@@ -377,4 +377,4 @@ namespace funkin::modding {
 
 		return mem;
 	}
-} // namespace funkin::modding
+} // namespace peach::modding

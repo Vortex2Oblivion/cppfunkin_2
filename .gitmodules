@@ -1,12 +1,6 @@
-[submodule "external/raylib"]
-	path = external/raylib
-	url = https://github.com/raysan5/raylib/
 [submodule "external/json"]
 	path = external/json
 	url = https://github.com/nlohmann/json
-[submodule "external/pugixml"]
-	path = external/pugixml
-	url = https://github.com/zeux/pugixml
 [submodule "external/eventpp"]
 	path = external/eventpp
 	url = https://github.com/wqking/eventpp
@@ -19,3 +13,6 @@
 [submodule "external/pluto"]
 	path = external/pluto
 	url = https://github.com/PlutoLang/Pluto
+[submodule "external/peach"]
+	path = external/peach
+	url = https://github.com/vortex2oblivion/peach

@@ -2,13 +2,13 @@
 
 #include <memory>
 
+#include "Sprite.hpp"
 #include "StrumNote.hpp"
-#include "funkin/Sprite.hpp"
 #include "raylib.h"
 
 
 namespace funkin::objects::notes {
-	class Note : public Sprite {
+	class Note : public peach::Sprite {
 	public:
 		Note(float strumTime, uint8_t lane, float speed, bool sustainNote = false, float sustainLength = 0.0f);
 
@@ -28,9 +28,9 @@ namespace funkin::objects::notes {
 
 		void updateY(float songPosition, float targetY);
 		void setupSustain(const std::shared_ptr<Note> &parent, const std::shared_ptr<StrumNote> &strum);
-		void draw(float x, float y, const std::shared_ptr<Camera> &cam) override;
+		void draw(float x, float y, const std::shared_ptr<peach::Camera> &cam) override;
 
 	protected:
 		Rectangle tailSrc = {};
 	};
-} // namespace funkin::objects::notes
+} // namespace peach::objects::notes
