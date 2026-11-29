@@ -1,19 +1,13 @@
-#include <iostream>
-
 #include "Game.hpp"
-#include "funkin/scenes/PlayScene.hpp"
 #include "funkin/scenes/TitleScene.hpp"
+#include "system/AudioDevice.hpp"
+#include "system/Window.hpp"
 
-#ifdef _WIN32
-#include "external/fix_win32_compatibility.h" // should be included before dwmapi.h
-#include "dwmapi.h"
-#elif __APPLE__
-#include "funkin/utilities/MacOS.hpp"
-#elif __linux__
+#ifdef __linux__
 #include "gamemode_client.h"
 #endif
 
-#include "raylib.h"
+using namespace peach;
 
 int main() {
 
@@ -27,35 +21,14 @@ int main() {
 	constexpr int windowHeight = 720;
 	constexpr auto windowTitle = "Friday Night Funkin'";
 
-	InitWindow(windowWidth, windowHeight, windowTitle);
+	system::Window::open(windowWidth, windowHeight, windowTitle);
+	system::AudioDevice::open();
 
-#ifdef _WIN32
-	constexpr int darkMode = 1;
+	Game::start(std::make_unique<funkin::scenes::TitleScene>());
 
-	const auto window = static_cast<HWND>(GetWindowHandle());
-	// ReSharper disable once CppFunctionResultShouldBeUsed
-	DwmSetWindowAttribute(window, 20, &darkMode, sizeof(darkMode));
-	UpdateWindow(window);
-#elif __APPLE__
-	funkin::utilities::MacOS::fixWindowColorSpace();
-#endif
-
-	InitAudioDevice();
-
-	SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()) * 2);
-	SetExitKey(KEY_NULL);
-
-	peach::Game::start(std::make_unique<funkin::scenes::TitleScene>());
-
-	while (!WindowShouldClose()) {
-		peach::Game::update(GetFrameTime());
-	}
-
-	peach::Game::shutdown();
-
-	CloseAudioDevice();
-	CloseWindow();
-
+	Game::shutdown();
+	system::AudioDevice::close();
+	system::Window::close();
 
 #if __linux__
 	if (gamemode_request_end()) {

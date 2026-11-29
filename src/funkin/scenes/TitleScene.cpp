@@ -1,7 +1,5 @@
 #include "TitleScene.hpp"
 
-#include <iostream>
-
 #include "Game.hpp"
 #include "MainMenuScene.hpp"
 #include "sound/SoundManager.hpp"
@@ -81,7 +79,7 @@ namespace funkin::scenes {
 				switch (beat) {
 					case 1:
 						addIntroText("The");
-						addIntroText("peach Crew Inc");
+						addIntroText("Funkin Crew Inc");
 						break;
 					case 3:
 						addIntroText("presents");
