@@ -23,7 +23,7 @@ namespace funkin::scenes {
 
 		script = std::make_unique<modding::PlutoScript>("assets/data/freeplay.pluto");
 
-		menuBG = std::make_shared<Sprite>();
+		menuBG = std::make_shared<peach::Sprite>();
 		menuBG->loadTexture("assets/images/menuDesat.png");
 		menuBG->screenCenter();
 		add(menuBG);

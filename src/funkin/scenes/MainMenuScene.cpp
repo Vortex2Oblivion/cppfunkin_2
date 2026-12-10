@@ -14,14 +14,14 @@ namespace funkin::scenes {
 	void MainMenuScene::create() {
 		FunkinScene::create();
 
-		menuBG = std::make_shared<Sprite>();
+		menuBG = std::make_shared<peach::Sprite>();
 		menuBG->loadTexture("assets/images/menuBG.png");
 		menuBG->scale = Vector2{.x = 1.1f, .y = 1.1f};
 		menuBG->screenCenter();
 		menuBG->scrollFactor.y = 0.17f;
 		add(menuBG);
 
-		menuButtons = std::make_shared<Group<Sprite>>();
+		menuButtons = std::make_shared<Group<peach::Sprite>>();
 		add(menuButtons);
 
 		constexpr float spacing = 160.0f;
@@ -29,7 +29,7 @@ namespace funkin::scenes {
 
 		for (size_t i = 0; i < menuItems.size(); i++) {
 			std::string item = menuItems[i];
-			const auto menuButton = std::make_shared<Sprite>();
+			const auto menuButton = std::make_shared<peach::Sprite>();
 			menuButton->loadTexture("assets/images/mainmenu/" + item + ".png");
 			menuButton->animation.loadSparrow("assets/images/mainmenu/" + item + ".xml");
 			menuButton->animation.addByPrefix("idle", item + " idle", 24, true);
@@ -54,8 +54,9 @@ namespace funkin::scenes {
 		} else if (IsKeyPressed(KEY_ENTER)) {
 			peach::Game::switchScene(std::make_unique<FreeplayScene>());
 		}
-		peach::Game::defaultCamera->target = Vector2Lerp(peach::Game::defaultCamera->target, menuButtons->members[curSelected]->getMidpoint(),
-												  1.0f - powf(1.0f - 0.06f, delta * 60.0f));
+		peach::Game::defaultCamera->target =
+				Vector2Lerp(peach::Game::defaultCamera->target, menuButtons->members[curSelected]->getMidpoint(),
+							1.0f - powf(1.0f - 0.06f, delta * 60.0f));
 	}
 
 	void MainMenuScene::changeSelection(const int8_t change) {
@@ -70,4 +71,4 @@ namespace funkin::scenes {
 			peach::sound::SoundManager::playSound("assets/sounds/scrollMenu.ogg");
 		}
 	}
-} // namespace peach::scenes
+} // namespace funkin::scenes

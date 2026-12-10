@@ -25,7 +25,7 @@ namespace funkin::scenes {
 		std::shared_ptr<AlphabetList> songTexts = std::make_shared<AlphabetList>();
 		std::vector<std::shared_ptr<objects::HealthIcon>> icons = {};
 
-		std::shared_ptr<Sprite> menuBG = nullptr;
+		std::shared_ptr<peach::Sprite> menuBG = nullptr;
 		std::shared_ptr<peach::Text> difficultyText = nullptr;
 
 		uint8_t currentDifficulty = 0;

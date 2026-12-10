@@ -4,6 +4,7 @@
 #include "system/Window.hpp"
 
 #ifdef __linux__
+#include <iostream>
 #include "gamemode_client.h"
 #endif
 

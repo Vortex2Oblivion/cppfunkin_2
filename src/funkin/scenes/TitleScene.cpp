@@ -25,13 +25,13 @@ namespace funkin::scenes {
 		const int currentSplash = GetRandomValue(0, static_cast<int>(splashTexts.size()) - 1);
 		std::vector<std::string> currentSplashTexts = peach::utilities::CoolUtil::split(splashTexts[currentSplash], "--");
 
-		logoBumpin = std::make_shared<Sprite>(-150.0f, -100.0f);
+		logoBumpin = std::make_shared<peach::Sprite>(-150.0f, -100.0f);
 		logoBumpin->loadTexture("assets/images/title/logoBumpin.png");
 		logoBumpin->animation.loadSparrow("assets/images/title/logoBumpin.xml");
 		logoBumpin->animation.addByPrefix("bump", "logo bumpin", 24);
 		logoBumpin->animation.play("bump");
 
-		gfDance = std::make_shared<Sprite>(static_cast<float>(GetRenderWidth()) * 0.4f, static_cast<float>(GetRenderHeight()) * 0.07f);
+		gfDance = std::make_shared<peach::Sprite>(static_cast<float>(GetRenderWidth()) * 0.4f, static_cast<float>(GetRenderHeight()) * 0.07f);
 		gfDance->loadTexture("assets/images/title/gfDanceTitle.png");
 		gfDance->animation.loadSparrow("assets/images/title/gfDanceTitle.xml");
 		gfDance->animation.addByPrefix("danceLeft", "gfDance", 24, false, {30, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14});
@@ -39,7 +39,7 @@ namespace funkin::scenes {
 		gfDance->animation.play("danceLeft");
 
 
-		pressEnterText = std::make_shared<Sprite>(0.0f, GetRenderHeight() - 100);
+		pressEnterText = std::make_shared<peach::Sprite>(0.0f, GetRenderHeight() - 100);
 		pressEnterText->loadTexture("assets/images/titleEnter.png");
 		pressEnterText->animation.loadSparrow("assets/images/titleEnter.xml");
 		pressEnterText->animation.addByPrefix("idle", "ENTER IDLE");
@@ -51,7 +51,7 @@ namespace funkin::scenes {
 		textGroup = std::make_shared<Group<objects::Alphabet>>();
 		add(textGroup);
 
-		newgroundsLogo = std::make_shared<Sprite>(0, GetRenderHeight() * 0.52);
+		newgroundsLogo = std::make_shared<peach::Sprite>(0, GetRenderHeight() * 0.52);
 		if (peach::utilities::CoolUtil::randomBool(30)) {
 			newgroundsLogo->loadTexture("assets/images/title/newgrounds_logo_animated.png");
 			newgroundsLogo->animation.addByRects("idle",

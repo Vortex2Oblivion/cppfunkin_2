@@ -17,12 +17,12 @@ namespace funkin::objects {
 		std::shared_ptr<modding::PlutoScript> script = nullptr;
 		std::string stageName;
 
-		static void snapToPosition(const std::shared_ptr<Character>& character, float x, float y);
+		static void snapToPosition(const std::shared_ptr<Character> &character, float x, float y);
 
-		template<typename T = Sprite>
+		template<typename T = peach::Sprite>
 		void add(std::shared_ptr<T> object) {
 			Group::add(object);
 		}
 	};
 
-} // namespace peach::objects
+} // namespace funkin::objects

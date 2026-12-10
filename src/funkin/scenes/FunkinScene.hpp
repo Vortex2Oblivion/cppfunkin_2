@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../game/Conductor.hpp"
 #include "Scene.hpp"
+#include "funkin/game/Conductor.hpp"
 
 namespace funkin::scenes {
 	class FunkinScene : public peach::Scene {

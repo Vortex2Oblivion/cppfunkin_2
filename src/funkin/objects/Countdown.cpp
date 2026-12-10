@@ -3,6 +3,7 @@
 #include <array>
 #include <format>
 
+#include "Sprite.hpp"
 #include "sound/SoundManager.hpp"
 #include "utilities/Timer.hpp"
 #include "utilities/Tween.hpp"
@@ -13,19 +14,19 @@ namespace funkin::objects {
 
 		std::string countdownPath = "assets/images/noteskins/funkin/countdown";
 
-		readySprite = std::make_shared<Sprite>();
+		readySprite = std::make_shared<peach::Sprite>();
 		readySprite->loadTexture(std::format("{}/ready.png", countdownPath));
 		readySprite->screenCenter();
 		readySprite->alpha = 0.0f;
 		add(readySprite);
 
-		setSprite = std::make_shared<Sprite>();
+		setSprite = std::make_shared<peach::Sprite>();
 		setSprite->loadTexture(std::format("{}/set.png", countdownPath));
 		setSprite->screenCenter();
 		setSprite->alpha = 0.0f;
 		add(setSprite);
 
-		goSprite = std::make_shared<Sprite>();
+		goSprite = std::make_shared<peach::Sprite>();
 		goSprite->loadTexture(std::format("{}/go.png", countdownPath));
 		goSprite->screenCenter();
 		goSprite->alpha = 0.0f;
@@ -35,7 +36,7 @@ namespace funkin::objects {
 	Countdown::~Countdown() = default;
 
 	void Countdown::start() const {
-		std::array<std::shared_ptr<Sprite>, 4> countdownSprites = {nullptr, std::ref(readySprite), std::ref(setSprite), std::ref(goSprite)};
+		std::array<std::shared_ptr<peach::Sprite>, 4> countdownSprites = {nullptr, std::ref(readySprite), std::ref(setSprite), std::ref(goSprite)};
 		for (uint8_t i = 0; i < 4; i++) {
 			std::array<std::string, 4> countdownSounds = {"THREE", "TWO", "ONE", "GO"};
 			peach::utilities::Timer::create(static_cast<float>(i + 1) * beatLength, [countdownSprites, i, this, countdownSounds] {

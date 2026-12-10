@@ -22,8 +22,8 @@ namespace funkin::objects {
 
 	protected:
 		float beatLength;
-		std::shared_ptr<Sprite> readySprite = nullptr;
-		std::shared_ptr<Sprite> setSprite = nullptr;
-		std::shared_ptr<Sprite> goSprite = nullptr;
+		std::shared_ptr<peach::Sprite> readySprite = nullptr;
+		std::shared_ptr<peach::Sprite> setSprite = nullptr;
+		std::shared_ptr<peach::Sprite> goSprite = nullptr;
 	};
 } // namespace peach::objects

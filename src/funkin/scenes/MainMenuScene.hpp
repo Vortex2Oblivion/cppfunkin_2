@@ -11,8 +11,8 @@ namespace funkin::scenes {
 		MainMenuScene();
 		~MainMenuScene() override;
 
-		std::shared_ptr<Sprite> menuBG = nullptr;
-		std::shared_ptr<Group<Sprite>> menuButtons = nullptr;
+		std::shared_ptr<peach::Sprite> menuBG = nullptr;
+		std::shared_ptr<Group<peach::Sprite>> menuButtons = nullptr;
 
 		std::array<std::string, 3> menuItems = {"storymode", "freeplay", "options"};
 

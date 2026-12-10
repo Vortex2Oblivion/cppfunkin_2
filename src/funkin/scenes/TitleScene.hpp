@@ -2,9 +2,9 @@
 
 #include <array>
 
-#include "../objects/Alphabet.hpp"
 #include "FunkinScene.hpp"
 #include "Sprite.hpp"
+#include "funkin/objects/Alphabet.hpp"
 
 namespace funkin::scenes {
 	class TitleScene : public FunkinScene {
@@ -12,12 +12,12 @@ namespace funkin::scenes {
 		TitleScene();
 		~TitleScene() override;
 
-		std::shared_ptr<Sprite> logoBumpin = nullptr;
-		std::shared_ptr<Sprite> gfDance = nullptr;
-		std::shared_ptr<Sprite> pressEnterText = nullptr;
+		std::shared_ptr<peach::Sprite> logoBumpin = nullptr;
+		std::shared_ptr<peach::Sprite> gfDance = nullptr;
+		std::shared_ptr<peach::Sprite> pressEnterText = nullptr;
 
 		std::shared_ptr<Group<objects::Alphabet>> textGroup = nullptr;
-		std::shared_ptr<Sprite> newgroundsLogo = nullptr;
+		std::shared_ptr<peach::Sprite> newgroundsLogo = nullptr;
 
 		static bool initialized;
 

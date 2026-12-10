@@ -84,11 +84,11 @@ namespace funkin::scenes {
 		std::string noteskinPath = "assets/images/noteskins/funkin";
 
 		for (const auto &rating: ratings) {
-			precacheTexture(std::format("{}/judgements/{}.png", noteskinPath, rating));
+			peach::Sprite::precacheTexture(std::format("{}/judgements/{}.png", noteskinPath, rating));
 		}
 
 		for (uint8_t i = 0; i < 10; i++) {
-			precacheTexture(std::format("{}/combo/num{}.png", noteskinPath, i));
+			peach::Sprite::precacheTexture(std::format("{}/combo/num{}.png", noteskinPath, i));
 		}
 
 		comboGroup = std::make_shared<Group>();
@@ -145,7 +145,8 @@ namespace funkin::scenes {
 					uint8_t loop = 1;
 
 					for (const auto &digit: splitCombo) {
-						auto comboSpr = std::make_shared<Sprite>(GetRenderWidth() * 0.507 - 36 * loop - 65, GetRenderHeight() * 0.44);
+						auto comboSpr =
+								std::make_shared<peach::Sprite>(GetRenderWidth() * 0.507 - 36 * loop - 65, GetRenderHeight() * 0.44);
 						comboSpr->loadTexture(std::format("{}/combo/num{}.png", noteskinPath, digit));
 
 						comboSpr->acceleration.y = static_cast<float>(GetRandomValue(250, 300));
@@ -172,7 +173,7 @@ namespace funkin::scenes {
 						ratingStr = "bad";
 					}
 
-					const auto ratingSpr = std::make_shared<Sprite>(GetRenderWidth() * 0.474, GetRenderHeight() * 0.45 - 60);
+					const auto ratingSpr = std::make_shared<peach::Sprite>(GetRenderWidth() * 0.474, GetRenderHeight() * 0.45 - 60);
 					ratingSpr->loadTexture(std::format("{}/judgements/{}.png", noteskinPath, ratingStr));
 					ratingSpr->position.x -= ratingSpr->hitbox.width / 2.0f;
 					ratingSpr->position.y -= ratingSpr->hitbox.height / 2.0f;
