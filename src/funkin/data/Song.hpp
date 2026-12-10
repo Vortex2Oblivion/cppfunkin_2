@@ -12,6 +12,7 @@ namespace funkin::data {
 		uint8_t lane;
 		float time;
 		float length;
+		uint32_t stack;
 	} NoteData;
 
 	typedef struct EventData {

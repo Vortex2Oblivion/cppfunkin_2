@@ -48,8 +48,9 @@ namespace funkin::objects::notes {
 
 			auto data = noteDatas[noteDataIndex];
 			const auto note = std::make_shared<Note>(data.time, data.lane, speed);
+			note->stack = data.stack;
 
-			if (noteDatas[noteDataIndex].length > 0) {
+			if (noteDatas[noteDataIndex].length > 0 && data.stack == 1) {
 				const auto sustain = std::make_shared<Note>(data.time, data.lane, speed, true, data.length);
 				sustain->setupSustain(note, strum);
 				sustains->add(sustain);
@@ -172,19 +173,19 @@ namespace funkin::objects::notes {
 				const float addScore = multiplier * std::min(maxScore, maxScore - abs(note->strumTime - conductor->time));
 				const float curvedScore = EASE_OUT_EXPO(addScore / maxScore);
 				const float newScore = curvedScore * maxScore;
-				score += newScore;
+				score += newScore * static_cast<float>(note->stack);
 
 				const float addHealth = newScore / 250.0f;
-				health += addHealth;
+				health += addHealth * static_cast<float>(note->stack);
 				health = Clamp(health + addHealth, minHealth, maxHealth);
 
 				const float correctAccuracy = botplay ? 1.0 : curvedScore;
 
 				notesHit += correctAccuracy;
-				combo++;
+				combo += note->stack;
 
 				PARENT_SAFE_ASSIGN(notesHit, parent->notesHit + correctAccuracy)
-				PARENT_SAFE_ASSIGN(combo, parent->combo + 1);
+				PARENT_SAFE_ASSIGN(combo, parent->combo + note->stack);
 
 				interactedNotes++;
 

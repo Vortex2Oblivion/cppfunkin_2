@@ -3,9 +3,11 @@
 #include <fstream>
 #include <iostream>
 
+#include "external/jar_mod.h"
 #include "funkin/game/events/CameraTarget.hpp"
 #include "nlohmann/json.hpp"
 #include "raylib.h"
+#include "raymath.h"
 
 using json = nlohmann::json;
 
@@ -43,7 +45,21 @@ namespace funkin::data {
 		int8_t lastMustHit = -1;
 		uint16_t section = 0;
 
+		std::array<float, 4> lastPlayerTimes = {};
+		lastPlayerTimes.fill(0);
+
+		std::array<float, 4> lastOppTimes = {};
+		lastOppTimes.fill(0);
+
+		std::array<uint32_t, 4> lastPlayerStacks = {};
+		lastPlayerStacks.fill(1);
+
+		std::array<uint32_t, 4> lastOppStacks = {};
+		lastOppStacks.fill(1);
+
 		for (auto sectionNotes: song["notes"]) {
+			std::sort(sectionNotes["sectionNotes"].begin(), sectionNotes["sectionNotes"].end(),
+					  [](const json &a, const json &b) { return a[0] < b[1]; });
 			if (lastMustHit != static_cast<int8_t>(sectionNotes["mustHitSection"])) {
 				lastMustHit = static_cast<int8_t>(sectionNotes["mustHitSection"]);
 
@@ -56,6 +72,8 @@ namespace funkin::data {
 
 				events.push_back(EventData{.time = time, .name = "FocusCamera", .parameters = parameters});
 			}
+			int16_t maxSpawns = INT16_MAX;
+			int16_t spawned = 0;
 			for (auto sectionNote: sectionNotes["sectionNotes"]) {
 				if (isPsychV1) {
 					if (!sectionNotes["mustHitSection"]) {
@@ -77,23 +95,49 @@ namespace funkin::data {
 				bool playerNote = sectionNote[1] < 4 ? static_cast<bool>(sectionNotes["mustHitSection"]) : !sectionNotes["mustHitSection"];
 				uint8_t lane = static_cast<uint8_t>(sectionNote[1]) % 4 + (playerNote ? 0 : 4) % 4;
 				try {
-					if (sectionNote[2].is_string()) {
+					if (sectionNote[2].is_string() || spawned >= maxSpawns) {
+						if (spawned >= maxSpawns) {
+							if (playerNote) {
+								lastPlayerStacks[lane]++;
+							} else {
+								lastOppStacks[lane]++;
+							}
+						}
 						continue; // what
 					}
 					auto noteData = NoteData{.player = playerNote,
 											 .lane = lane,
 											 .time = static_cast<float>(sectionNote[0]),
 											 .length = static_cast<float>(sectionNote[2])};
+
+					noteData.stack = 1;
+
 					if (playerNote) {
-						playerNotes.push_back(noteData);
+						if (!FloatEquals(noteData.time, lastPlayerTimes[lane]) || lastPlayerTimes[lane] == 0.0f) {
+							noteData.stack = lastPlayerStacks[lane];
+							playerNotes.push_back(noteData);
+							lastPlayerTimes[lane] = noteData.time;
+							lastPlayerStacks[lane] = 1;
+						} else {
+							lastPlayerStacks[lane]++;
+						}
 					} else {
-						opponentNotes.push_back(noteData);
+						if (!FloatEquals(noteData.time, lastOppTimes[lane]) || lastOppTimes[lane] == 0.0f) {
+							noteData.stack = lastOppStacks[lane];
+							opponentNotes.push_back(noteData);
+							lastOppTimes[lane] = noteData.time;
+							lastOppStacks[lane] = 1;
+						} else {
+							lastOppStacks[lane]++;
+						}
 					}
+					spawned++;
 				} catch ([[maybe_unused]] json::parse_error &e) {
 					std::cerr << e.what() << std::endl;
 				}
 			}
 			section++;
+			spawned = 0;
 		}
 
 		// load events from json
@@ -175,7 +219,8 @@ namespace funkin::data {
 			auto noteData = NoteData{.player = player,
 									 .lane = static_cast<uint8_t>(static_cast<short>(note["d"]) % 4),
 									 .time = note["t"],
-									 .length = note.contains("l") ? static_cast<float>(note["l"]) : 0.0f};
+									 .length = note.contains("l") ? static_cast<float>(note["l"]) : 0.0f,
+									 .stack = 1};
 
 			if (player) {
 				playerNotes.push_back(noteData);

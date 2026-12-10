@@ -20,6 +20,7 @@ namespace funkin::objects::notes {
 		uint8_t lane = 0;
 		bool sustainNote = false;
 		bool wasHit = false;
+		uint32_t stack = 1;
 
 		static float pixelsPerMS;
 
