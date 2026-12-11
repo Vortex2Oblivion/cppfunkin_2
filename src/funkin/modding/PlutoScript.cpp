@@ -4,6 +4,8 @@
 #include <iostream>
 
 #include "funkin/objects/Stage.hpp"
+#include "math/Vector3.hpp"
+#include "math/Vector4.hpp"
 #include "Game.hpp"
 #include "raylib.h"
 
@@ -184,23 +186,23 @@ namespace funkin::modding {
 		lua_raymath.BIND(Vector2Distance);
 		lua_raymath.BIND(Vector2Angle);
 
-		auto lua_Vector2 = state.new_usertype<Vector2>("Vector2");
-		lua_Vector2.set("new", sol::constructors<Vector2(float, float)>());
-		lua_Vector2.set("x", &Vector2::x);
-		lua_Vector2.set("y", &Vector2::y);
+		auto lua_Vector2 = state.new_usertype<peach::math::Vector2>("Vector2");
+		lua_Vector2.set("new", sol::constructors<peach::math::Vector2(float, float)>());
+		lua_Vector2.set("x", &peach::math::Vector2::x);
+		lua_Vector2.set("y", &peach::math::Vector2::y);
 
-		auto lua_Vector3 = state.new_usertype<Vector3>("Vector3");
-		lua_Vector3.set("new", sol::constructors<Vector3(float, float, float)>());
-		lua_Vector3.set("x", &Vector3::x);
-		lua_Vector3.set("y", &Vector3::y);
-		lua_Vector3.set("z", &Vector3::z);
+		auto lua_Vector3 = state.new_usertype<peach::math::Vector3>("Vector3");
+		lua_Vector3.set("new", sol::constructors<peach::math::Vector3(float, float, float)>());
+		lua_Vector3.set("x", &peach::math::Vector3::x);
+		lua_Vector3.set("y", &peach::math::Vector3::y);
+		lua_Vector3.set("z", &peach::math::Vector3::z);
 
-		auto lua_Vector4 = state.new_usertype<Vector4>("Vector4");
+		auto lua_Vector4 = state.new_usertype<peach::math::Vector4>("Vector4");
 		lua_Vector4.set("new", sol::constructors<Vector4(float, float, float, float)>());
-		lua_Vector4.set("x", &Vector4::x);
-		lua_Vector4.set("y", &Vector4::y);
-		lua_Vector4.set("z", &Vector4::z);
-		lua_Vector4.set("w", &Vector4::w);
+		lua_Vector4.set("x", &peach::math::Vector4::x);
+		lua_Vector4.set("y", &peach::math::Vector4::y);
+		lua_Vector4.set("z", &peach::math::Vector4::z);
+		lua_Vector4.set("w", &peach::math::Vector4::w);
 
 		auto lua_Matrix = state.new_usertype<Matrix>("Matrix");
 		lua_Matrix.set("new", sol::constructors<Matrix(float, float, float, float, float, float, float, float, float, float, float, float,
@@ -328,13 +330,13 @@ namespace funkin::modding {
 
 
 #define SHADER_SET(t)                                                                                                                      \
-	[](const std::shared_ptr<peach::graphics::Shader> &shader, const std::string &uniform, const t value,                                         \
+	[](const std::shared_ptr<peach::graphics::Shader> &shader, const std::string &uniform, const t& value,                                         \
 	   const ShaderUniformDataType uniformType) { shader->setValue(uniform, value, uniformType); }
 
 		auto lua_Shader = state.new_usertype<peach::graphics::Shader>("Shader");
 
 		lua_Shader.set("new", [](const std::string &fragmentPath) { return std::make_shared<peach::graphics::Shader>(fragmentPath); });
-		lua_Shader.set("setValue", sol::overload(SHADER_SET(float), SHADER_SET(Vector2), SHADER_SET(Vector3), SHADER_SET(Vector4),
+		lua_Shader.set("setValue", sol::overload(SHADER_SET(float), SHADER_SET(peach::math::Vector2), SHADER_SET(peach::math::Vector3), SHADER_SET(peach::math::Vector4),
 												 SHADER_SET(Color), SHADER_SET(Matrix), SHADER_SET(Texture)));
 
 		state.script_file(path.string());

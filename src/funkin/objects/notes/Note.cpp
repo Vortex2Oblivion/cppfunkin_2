@@ -51,7 +51,7 @@ namespace funkin::objects::notes {
 		const bool shouldScissor = sustainNote && clipStrum != nullptr;
 		if (shouldScissor) {
 			const int yScissor = static_cast<int>(
-					cam->getWorldToScreen(Vector2{.x = x, .y = clipStrum->position.y + clipStrum->hitbox.height / 2 + y}).y);
+					cam->getWorldToScreen(peach::math::Vector2(x, clipStrum->position.y + clipStrum->hitbox.height / 2 + y)).y);
 			BeginScissorMode(0, yScissor, GetRenderWidth(), GetRenderHeight() - yScissor);
 		}
 
