@@ -67,7 +67,7 @@ namespace funkin::scenes {
 		scoreText = std::make_shared<peach::Text>(0, GetRenderHeight() - 55, "Score: 0 | Misses: 0 | Accuracy: 100.00%");
 		scoreText->camera = camHUD;
 		scoreText->borderSize = 2.0f;
-		scoreText->size = 20.0f;
+		scoreText->size = 18.0f;
 		scoreText->loadFont("assets/fonts/vcr.ttf");
 		scoreText->screenCenter(peach::math::Axes::X);
 

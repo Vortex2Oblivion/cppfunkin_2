@@ -1,9 +1,9 @@
 #include "MainMenuScene.hpp"
 
-#include "../objects/Alphabet.hpp"
 #include "FreeplayScene.hpp"
 #include "Game.hpp"
 #include "PlayScene.hpp"
+#include "math/Vector4.hpp"
 #include "sound/SoundManager.hpp"
 
 namespace funkin::scenes {
@@ -14,11 +14,16 @@ namespace funkin::scenes {
 	void MainMenuScene::create() {
 		FunkinScene::create();
 
+		auto menuShader = std::make_shared<peach::graphics::Shader>("assets/shaders/menuBG.fs");
+		menuShader->setValue("lightColor", ColorNormalize({.r = 253, .g = 232, .b = 113, .a = 255}), SHADER_UNIFORM_VEC4);
+		menuShader->setValue("darkColor", ColorNormalize({.r = 220, .g = 121, .b = 41, .a = 255}), SHADER_UNIFORM_VEC4);
+
 		menuBG = std::make_shared<peach::Sprite>();
 		menuBG->loadTexture("assets/images/menuBG.png");
 		menuBG->scale = Vector2{.x = 1.1f, .y = 1.1f};
 		menuBG->screenCenter();
 		menuBG->scrollFactor.y = 0.17f;
+		menuBG->shaders = {menuShader};
 		add(menuBG);
 
 		menuButtons = std::make_shared<Group<peach::Sprite>>();
