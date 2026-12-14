@@ -8,4 +8,5 @@ function onCreateCharacter(character)
     character.animation:play("danceLeft", true)
 
     character.dancesLeftAndRight = true
+    character.danceEvery = 1
 end

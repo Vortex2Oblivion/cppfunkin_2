@@ -1,5 +1,7 @@
 #include "PlayScene.hpp"
 
+#include <iostream>
+
 #include "Game.hpp"
 #include "Text.hpp"
 #include "funkin/game/events/CameraTarget.hpp"
@@ -219,7 +221,7 @@ namespace funkin::scenes {
 				}
 			}
 
-			if (beat % girlfriend->danceEvery / 2 == 0) {
+			if (beat % girlfriend->danceEvery == 0) {
 				if (girlfriend->canDance()) {
 					girlfriend->dance();
 				}
@@ -243,13 +245,18 @@ namespace funkin::scenes {
 		countdown->onFinish.append([this] {
 			callOnScripts("onCountdownFinish");
 			remove(countdown);
+			for (const auto &character: {dad, boyfriend, girlfriend}) {
+				character->dance();
+			}
 			callOnScripts("onCountdownFinishPost");
 		});
 		countdown->onTick.append([this](const objects::CountdownTick tick) {
 			callOnScripts("onCountdownTick", tick);
-			dad->dance();
-			boyfriend->dance();
-			girlfriend->dance();
+			for (const auto &character: {dad, boyfriend, girlfriend}) {
+				if (static_cast<uint8_t>(tick) % character->danceEvery == 0) {
+					character->dance();
+				}
+			}
 			callOnScripts("onCountdownTickPost", tick);
 		});
 		countdown->camera = camHUD;
