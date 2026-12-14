@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "Game.hpp"
+#include "MainMenuScene.hpp"
 #include "Text.hpp"
 #include "funkin/game/events/CameraTarget.hpp"
 #include "funkin/objects/HealthBar.hpp"
@@ -284,6 +285,10 @@ namespace funkin::scenes {
 		Scene::update(delta);
 
 		conductor->update(delta);
+
+		if (conductor->time >= GetMusicTimeLength(inst) * 1000.0f) {
+			peach::Game::switchScene(std::make_unique<MainMenuScene>());
+		}
 
 		if (IsKeyPressed(KEY_ENTER)) {
 			conductor->pause();
