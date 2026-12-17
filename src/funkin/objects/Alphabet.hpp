@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Group.hpp"
-#include "Sprite.hpp"
+#include "peach/Group.hpp"
+#include "peach/Sprite.hpp"
 
 namespace funkin::objects {
 	class AlphabetCharacter : public peach::Sprite {

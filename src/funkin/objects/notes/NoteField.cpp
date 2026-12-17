@@ -58,4 +58,16 @@ namespace funkin::objects::notes {
 			lane->botplay = value;
 		}
 	}
+
+	bool NoteField::isDead() const {
+		return dead;
+	}
+
+	void NoteField::update(const float delta) {
+		Group::update(delta);
+		if (health <= 0.0 && !dead) {
+			onDeath();
+			dead = true;
+		}
+	}
 } // namespace peach::objects::notes

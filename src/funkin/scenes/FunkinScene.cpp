@@ -1,6 +1,5 @@
 #include "FunkinScene.hpp"
 #include "eventpp/callbacklist.h"
-#include "sound/SoundManager.hpp"
 
 namespace funkin::scenes {
 	std::shared_ptr<game::Conductor> FunkinScene::conductor = std::make_shared<game::Conductor>();
@@ -16,4 +15,4 @@ namespace funkin::scenes {
 			conductor->update(delta);
 		}
 	}
-} // namespace peach::scenes
+} // namespace funkin::scenes

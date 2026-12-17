@@ -1,7 +1,7 @@
-#include "Game.hpp"
+#include "peach/Game.hpp"
 #include "funkin/scenes/TitleScene.hpp"
-#include "system/AudioDevice.hpp"
-#include "system/Window.hpp"
+#include "peach/system/AudioDevice.hpp"
+#include "peach/system/Window.hpp"
 
 #ifdef __linux__
 #include <iostream>

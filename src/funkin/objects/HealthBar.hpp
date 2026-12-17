@@ -1,13 +1,13 @@
 #pragma once
 
 #include "funkin/objects/HealthIcon.hpp"
-#include "Group.hpp"
-#include "ui/Bar.hpp"
+#include "peach/Group.hpp"
+#include "peach/ui/Bar.hpp"
 
 namespace funkin::objects {
 	class HealthBar : public peach::Group<> {
 	public:
-		HealthBar(float x, float y, Color colorLeft, Color colorRight, const std::string& iconLeft, const std::string& iconRight);
+		HealthBar(float x, float y, Color colorLeft, Color colorRight, const std::string &iconLeft, const std::string &iconRight);
 		~HealthBar() override;
 
 
@@ -23,4 +23,4 @@ namespace funkin::objects {
 
 		void update(float delta) override;
 	};
-} // namespace peach::objects
+} // namespace funkin::objects

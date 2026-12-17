@@ -2,7 +2,7 @@
 
 #include <memory>
 
-#include "Sprite.hpp"
+#include "peach/Sprite.hpp"
 #include "StrumNote.hpp"
 #include "raylib.h"
 

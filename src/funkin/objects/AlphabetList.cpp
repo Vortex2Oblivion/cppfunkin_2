@@ -1,6 +1,6 @@
 #include "AlphabetList.hpp"
-#include "Group.hpp"
-#include "sound/SoundManager.hpp"
+#include "peach/Group.hpp"
+#include "peach/sound/SoundManager.hpp"
 
 namespace funkin {
 	AlphabetList::AlphabetList(const float x, const float y) : Group(x, y) {}
@@ -50,4 +50,4 @@ namespace funkin {
 			}
 		}
 	}
-} // namespace peach
+} // namespace funkin

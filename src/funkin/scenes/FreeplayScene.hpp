@@ -1,11 +1,11 @@
 #pragma once
 
-#include "../objects/AlphabetList.hpp"
 #include "FunkinScene.hpp"
-#include "Text.hpp"
 #include "funkin/modding/PlutoScript.hpp"
+#include "funkin/objects/AlphabetList.hpp"
 #include "funkin/objects/HealthIcon.hpp"
 #include "nlohmann/json.hpp"
+#include "peach/Text.hpp"
 
 namespace funkin::scenes {
 	struct FreeplaySong {

@@ -4,9 +4,9 @@
 #include <iostream>
 
 #include "funkin/objects/Stage.hpp"
-#include "math/Vector3.hpp"
-#include "math/Vector4.hpp"
-#include "Game.hpp"
+#include "peach/Game.hpp"
+#include "peach/math/Vector3.hpp"
+#include "peach/math/Vector4.hpp"
 #include "raylib.h"
 
 #ifndef u_char
@@ -320,24 +320,26 @@ namespace funkin::modding {
 																				tableToVector<uint8_t>(std::move(indices)));
 											},
 											&peach::animation::AnimationController::addByPrefix));
-		lua_AnimationController.set("addOffset", [](peach::animation::AnimationController &animationController, const std::string &name, const float x,
-													const float y) { animationController.addOffset(name, x, y); });
+		lua_AnimationController.set("addOffset", [](peach::animation::AnimationController &animationController, const std::string &name,
+													const float x, const float y) { animationController.addOffset(name, x, y); });
 		lua_AnimationController.set("loadSparrow", &peach::animation::AnimationController::loadSparrow);
-		lua_AnimationController.set("play", sol::overload([](peach::animation::AnimationController &animationController,
-															 const std::string &name) { animationController.play(name); },
-														  [](peach::animation::AnimationController &animationController, const std::string &name,
-															 const bool force) { animationController.play(name, force); }));
+		lua_AnimationController.set("play",
+									sol::overload([](peach::animation::AnimationController &animationController,
+													 const std::string &name) { animationController.play(name); },
+												  [](peach::animation::AnimationController &animationController, const std::string &name,
+													 const bool force) { animationController.play(name, force); }));
 
 
 #define SHADER_SET(t)                                                                                                                      \
-	[](const std::shared_ptr<peach::graphics::Shader> &shader, const std::string &uniform, const t& value,                                         \
+	[](const std::shared_ptr<peach::graphics::Shader> &shader, const std::string &uniform, const t &value,                                 \
 	   const ShaderUniformDataType uniformType) { shader->setValue(uniform, value, uniformType); }
 
 		auto lua_Shader = state.new_usertype<peach::graphics::Shader>("Shader");
 
 		lua_Shader.set("new", [](const std::string &fragmentPath) { return std::make_shared<peach::graphics::Shader>(fragmentPath); });
-		lua_Shader.set("setValue", sol::overload(SHADER_SET(float), SHADER_SET(peach::math::Vector2), SHADER_SET(peach::math::Vector3), SHADER_SET(peach::math::Vector4),
-												 SHADER_SET(Color), SHADER_SET(Matrix), SHADER_SET(Texture)));
+		lua_Shader.set("setValue",
+					   sol::overload(SHADER_SET(float), SHADER_SET(peach::math::Vector2), SHADER_SET(peach::math::Vector3),
+									 SHADER_SET(peach::math::Vector4), SHADER_SET(Color), SHADER_SET(Matrix), SHADER_SET(Texture)));
 
 		state.script_file(path.string());
 
@@ -379,4 +381,4 @@ namespace funkin::modding {
 
 		return mem;
 	}
-} // namespace peach::modding
+} // namespace funkin::modding

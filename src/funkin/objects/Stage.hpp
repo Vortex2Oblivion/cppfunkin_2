@@ -4,7 +4,7 @@
 #include <string>
 
 #include "Character.hpp"
-#include "Group.hpp"
+#include "peach/Group.hpp"
 
 
 namespace funkin::objects {

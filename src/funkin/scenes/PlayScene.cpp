@@ -2,13 +2,13 @@
 
 #include <iostream>
 
-#include "Game.hpp"
 #include "MainMenuScene.hpp"
-#include "Text.hpp"
 #include "funkin/game/events/CameraTarget.hpp"
 #include "funkin/objects/HealthBar.hpp"
-#include "sound/SoundManager.hpp"
-#include "utilities/Tween.hpp"
+#include "peach/Game.hpp"
+#include "peach/Text.hpp"
+#include "peach/sound/SoundManager.hpp"
+#include "peach/utilities/Tween.hpp"
 
 namespace funkin::scenes {
 
@@ -122,6 +122,7 @@ namespace funkin::scenes {
 		playerField = std::make_shared<objects::notes::NoteField>(static_cast<float>(GetRenderWidth()) / 2 + 100.0f, 50.0f, 4,
 																  songData.speed, songData.playerNotes, conductor);
 		playerField->camera = camHUD;
+		playerField->onDeath.append([] { std::cout << "dead lol" << std::endl; });
 		add(playerField);
 
 		for (const auto &lane: playerField->members) {
@@ -142,7 +143,7 @@ namespace funkin::scenes {
 
 				if (!note->sustainNote) {
 
-					std::vector<std::string> splitCombo = peach::utilities::CoolUtil::split(std::to_string(playerField->combo), "");
+					std::vector<std::string> splitCombo = peach::utilities::split(std::to_string(playerField->combo), "");
 					std::ranges::reverse(splitCombo);
 
 					uint8_t loop = 1;

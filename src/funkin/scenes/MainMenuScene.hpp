@@ -3,7 +3,7 @@
 #include <array>
 
 #include "FunkinScene.hpp"
-#include "Sprite.hpp"
+#include "peach/Sprite.hpp"
 
 namespace funkin::scenes {
 	class MainMenuScene : public FunkinScene {
@@ -23,4 +23,4 @@ namespace funkin::scenes {
 		void create() override;
 		uint8_t curSelected = 0;
 	};
-} // namespace peach::scenes
+} // namespace funkin::scenes

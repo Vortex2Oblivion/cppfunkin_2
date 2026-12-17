@@ -3,10 +3,10 @@
 #include <array>
 
 
-#include "../objects/AlphabetList.hpp"
-#include "Scene.hpp"
 #include "funkin/game/Conductor.hpp"
 #include "funkin/objects/Alphabet.hpp"
+#include "funkin/objects/AlphabetList.hpp"
+#include "peach/Scene.hpp"
 
 using Conductor = funkin::game::Conductor;
 
@@ -23,7 +23,7 @@ namespace funkin::scenes {
 
 		std::array<std::string, 3> menuOptions = {"Resume", "Restart", "Main Menu"};
 
-		//void open();
+		// void open();
 		void close();
 		static void exit();
 		static void restart();
@@ -31,4 +31,4 @@ namespace funkin::scenes {
 		void update(float delta) override;
 		void draw(float x, float y, const std::shared_ptr<peach::Camera> &cam) override;
 	};
-} // namespace peach::scenes
+} // namespace funkin::scenes

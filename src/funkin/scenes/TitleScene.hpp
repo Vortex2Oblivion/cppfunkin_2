@@ -3,8 +3,8 @@
 #include <array>
 
 #include "FunkinScene.hpp"
-#include "Sprite.hpp"
 #include "funkin/objects/Alphabet.hpp"
+#include "peach/Sprite.hpp"
 
 namespace funkin::scenes {
 	class TitleScene : public FunkinScene {
@@ -36,4 +36,4 @@ namespace funkin::scenes {
 
 		void create() override;
 	};
-} // namespace peach::scenes
+} // namespace funkin::scenes

@@ -2,12 +2,12 @@
 
 
 #include "PauseSubScene.hpp"
-#include "Text.hpp"
 #include "funkin/data/Song.hpp"
 #include "funkin/objects/Countdown.hpp"
 #include "funkin/objects/HealthBar.hpp"
 #include "funkin/objects/Stage.hpp"
 #include "funkin/objects/notes/NoteField.hpp"
+#include "peach/Text.hpp"
 
 
 namespace funkin::scenes {

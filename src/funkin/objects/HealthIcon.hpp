@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Sprite.hpp"
+#include "peach/Sprite.hpp"
 
 namespace funkin::objects {
 	class HealthIcon : public peach::Sprite {

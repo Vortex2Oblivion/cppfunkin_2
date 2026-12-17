@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Scene.hpp"
+#include "peach/Scene.hpp"
 #include "funkin/game/Conductor.hpp"
 
 namespace funkin::scenes {

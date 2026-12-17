@@ -2,14 +2,14 @@
 
 #include <fstream>
 
-#include "../objects/AlphabetList.hpp"
-#include "Game.hpp"
 #include "MainMenuScene.hpp"
 #include "PlayScene.hpp"
-#include "Text.hpp"
+#include "funkin/objects/AlphabetList.hpp"
 #include "nlohmann/json.hpp"
+#include "peach/Game.hpp"
+#include "peach/Text.hpp"
+#include "peach/sound/SoundManager.hpp"
 #include "raylib.h"
-#include "sound/SoundManager.hpp"
 
 using json = nlohmann::json;
 

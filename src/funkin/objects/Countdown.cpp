@@ -3,10 +3,10 @@
 #include <array>
 #include <format>
 
-#include "Sprite.hpp"
-#include "sound/SoundManager.hpp"
-#include "utilities/Timer.hpp"
-#include "utilities/Tween.hpp"
+#include "peach/Sprite.hpp"
+#include "peach/sound/SoundManager.hpp"
+#include "peach/utilities/Timer.hpp"
+#include "peach/utilities/Tween.hpp"
 
 namespace funkin::objects {
 	Countdown::Countdown(const float beatLength, const float x, const float y) : Group(x, y) {
@@ -36,7 +36,8 @@ namespace funkin::objects {
 	Countdown::~Countdown() = default;
 
 	void Countdown::start() const {
-		std::array<std::shared_ptr<peach::Sprite>, 4> countdownSprites = {nullptr, std::ref(readySprite), std::ref(setSprite), std::ref(goSprite)};
+		std::array<std::shared_ptr<peach::Sprite>, 4> countdownSprites = {nullptr, std::ref(readySprite), std::ref(setSprite),
+																		  std::ref(goSprite)};
 		for (uint8_t i = 0; i < 4; i++) {
 			std::array<std::string, 4> countdownSounds = {"THREE", "TWO", "ONE", "GO"};
 			peach::utilities::Timer::create(static_cast<float>(i + 1) * beatLength, [countdownSprites, i, this, countdownSounds] {
@@ -54,4 +55,4 @@ namespace funkin::objects {
 			})->start();
 		}
 	}
-} // namespace peach::objects
+} // namespace funkin::objects

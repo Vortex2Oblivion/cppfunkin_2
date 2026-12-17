@@ -5,7 +5,7 @@
 #include <filesystem>
 
 
-#include "Sprite.hpp"
+#include "peach/Sprite.hpp"
 #include "sol/sol.hpp"
 
 namespace funkin::modding {

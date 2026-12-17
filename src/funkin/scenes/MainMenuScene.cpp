@@ -1,10 +1,10 @@
 #include "MainMenuScene.hpp"
 
 #include "FreeplayScene.hpp"
-#include "Game.hpp"
+#include "peach/Game.hpp"
 #include "PlayScene.hpp"
-#include "math/Vector4.hpp"
-#include "sound/SoundManager.hpp"
+#include "peach/math/Vector4.hpp"
+#include "peach/sound/SoundManager.hpp"
 
 namespace funkin::scenes {
 	MainMenuScene::MainMenuScene() = default;

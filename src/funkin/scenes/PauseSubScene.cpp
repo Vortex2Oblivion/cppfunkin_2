@@ -1,12 +1,12 @@
 #include "PauseSubScene.hpp"
 
-#include "../objects/AlphabetList.hpp"
 #include "FreeplayScene.hpp"
-#include "Game.hpp"
-#include "Group.hpp"
 #include "MainMenuScene.hpp"
 #include "PlayScene.hpp"
-#include "Scene.hpp"
+#include "funkin/objects/AlphabetList.hpp"
+#include "peach/Game.hpp"
+#include "peach/Group.hpp"
+#include "peach/Scene.hpp"
 #include "raylib.h"
 
 namespace funkin::scenes {
@@ -62,4 +62,4 @@ namespace funkin::scenes {
 			exit();
 		}
 	}
-} // namespace peach::scenes
+} // namespace funkin::scenes

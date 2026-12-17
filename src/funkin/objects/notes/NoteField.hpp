@@ -1,8 +1,9 @@
 #pragma once
 
-#include "Group.hpp"
+#include "peach/Group.hpp"
 #include "NoteLane.hpp"
 #include "funkin/data/Song.hpp"
+#include "eventpp/callbacklist.h"
 
 namespace funkin::objects::notes {
 	class NoteField : public peach::Group<NoteLane> {
@@ -22,11 +23,19 @@ namespace funkin::objects::notes {
 		Vector2 skew = Vector2Zero();
 		Vector2 origin = Vector2Zero();
 
+		eventpp::CallbackList<void()> onDeath;
+
 		[[nodiscard]] uint16_t getMisses() const;
 		[[nodiscard]] int getScore() const;
 		[[nodiscard]] bool getBotplay() const;
+
+		[[nodiscard]] bool isDead() const;
+
 		void setBotplay(bool value);
+
+		void update(float delta) override;
 	protected:
+		bool dead = false;
 		bool botplay = false;
 		void calculateAccuracy();
 

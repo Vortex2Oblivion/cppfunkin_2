@@ -3,7 +3,7 @@
 #include <memory>
 #include <string>
 
-#include "Sprite.hpp"
+#include "peach/Sprite.hpp"
 #include "funkin/modding/PlutoScript.hpp"
 
 namespace funkin::objects {

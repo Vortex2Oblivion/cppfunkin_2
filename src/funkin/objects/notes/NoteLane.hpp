@@ -3,7 +3,7 @@
 #include <memory>
 #include <vector>
 
-#include "Group.hpp"
+#include "peach/Group.hpp"
 #include "Note.hpp"
 #include "eventpp/callbacklist.h"
 #include "funkin/data/Song.hpp"

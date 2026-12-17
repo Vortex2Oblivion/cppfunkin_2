@@ -1,7 +1,7 @@
 #pragma once
 
 #include "funkin/objects/Alphabet.hpp"
-#include "Group.hpp"
+#include "peach/Group.hpp"
 
 namespace funkin {
 	using Alphabet = objects::Alphabet;
